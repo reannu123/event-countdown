@@ -22,12 +22,16 @@ countdown with someone when there's no server to store it?**
 ## The key idea — backend-free sharing
 
 Instead of a database, the entire event is encoded into the URL. Clicking
-**share** serializes `{ title, targetISO, theme, note }` to JSON and packs it
-into a URL-safe, UTF-8-safe base64 string:
+**share** serializes `{ title, targetISO, theme, note }` to JSON.
+
+**Shared countdown route template**
 
 ```
-/c/eyJ0aXRsZSI6Ik5ldyBZZWFyIDIwMzEiLCAidGFyZ2V0SVNPIjogIjIwMzEtMDEtMDE..."
+/c/<encoded-event>
 ```
+
+`<encoded-event>` is the URL-safe base64 representation of the event JSON
+encoded as UTF-8.
 
 The shared route decodes that payload and renders a live, full-screen countdown.
 
