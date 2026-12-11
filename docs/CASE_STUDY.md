@@ -21,9 +21,12 @@ countdown with someone when there's no server to store it?**
 
 ## The key idea — backend-free sharing
 
-Instead of a database, the entire event is encoded into the URL. Clicking
-**share** serializes `{ title, targetISO, theme, note }` to JSON and packs it
-into a URL-safe, UTF-8-safe base64 string:
+A shared link contains one countdown's title, target date and time in UTC, and
+its theme and note if set. The dashboard's saved countdown list, including each
+countdown's internal ID, stays in the browser's local storage.
+
+Clicking **share** serializes `{ title, targetISO, theme, note }` to JSON and
+packs it into a URL-safe, UTF-8-safe base64 string:
 
 ```
 /c/eyJ0aXRsZSI6Ik5ldyBZZWFyIDIwMzEiLCAidGFyZ2V0SVNPIjogIjIwMzEtMDEtMDE..."
