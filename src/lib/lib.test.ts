@@ -63,6 +63,19 @@ describe('computeParts + humanize', () => {
     expect(humanize(p)).toBe('Completed');
   });
 
+  it('flags expired with no time remaining at the exact target time', () => {
+    const target = Date.parse('2030-01-01T00:00:00.000Z');
+    const p = computeParts(target, target);
+    expect(p).toEqual({
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      isExpired: true,
+      totalMs: 0,
+    });
+  });
+
   it('humanizes upcoming durations', () => {
     expect(humanize(computeParts(3 * 86_400_000, 0))).toBe('in 3 days');
     expect(humanize(computeParts(2 * 3_600_000, 0))).toBe('in 2 hours');
